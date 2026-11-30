@@ -1,0 +1,14 @@
+{
+  // Emits dist/ for npm. Node refuses to type-strip files inside node_modules,
+  // so the published package must ship plain JavaScript.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": false,
+    "sourceMap": false,
+    "removeComments": false
+  },
+  "include": ["src"]
+}

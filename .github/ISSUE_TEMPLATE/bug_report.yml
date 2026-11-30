@@ -1,0 +1,61 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not paste real connection strings, passwords or personal data.**
+        Security problems go through [SECURITY.md](https://github.com/thailoc-dev/seedmask/blob/main/SECURITY.md) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you ran, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact command, and the smallest schema (CREATE TABLE statements) that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Full error output and the exit code (`echo $?`).
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: seedmask version
+      placeholder: output of `seedmask --version`
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      placeholder: output of `node --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: dialect
+    attributes:
+      label: Database
+      options: [SQLite, Postgres, MySQL, MongoDB, Elasticsearch, Other, Not database related]
+    validations:
+      required: true
+  - type: input
+    id: dbversion
+    attributes:
+      label: Database version
+      placeholder: e.g. Postgres 17.2
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: e.g. macOS 15, Ubuntu 24.04, Windows 11

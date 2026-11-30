@@ -1,0 +1,34 @@
+{
+  // Source runs directly on Node >= 26 via type stripping (stable, no flags, no warnings).
+  // Only erasable TypeScript syntax is allowed (no enum, namespace, parameter properties).
+  "compilerOptions": {
+    // Node 26 implements everything in esnext that we use (using, Temporal, Set methods,
+    // iterator helpers, RegExp.escape, Error.isError…). Emitting esnext keeps dist/
+    // identical to what runs in dev: no downleveling, no helpers.
+    "target": "esnext",
+    "lib": ["esnext"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "resolveJsonModule": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedSideEffectImports": true,
+
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "rewriteRelativeImportExtensions": true,
+    "allowImportingTsExtensions": true,
+
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "tests"]
+}
