@@ -35,15 +35,15 @@ node src/cli.ts --help
 
 ## Scripts
 
-| Command             | What it does                                                      |
-| ------------------- | ----------------------------------------------------------------- |
-| `npm run dev -- …`  | Run the CLI straight from `src/` (Node type stripping)            |
-| `npm test`          | Run the test suite with `node:test`                               |
-| `npm run typecheck` | `tsc --noEmit`                                                    |
-| `npm run lint`      | Biome lint and format check                                       |
-| `npm run lint:fix`  | Apply Biome fixes and formatting                                  |
-| `npm run check`     | All of the above. CI runs the same thing                          |
-| `npm run build`     | Emit `dist/` for publishing (runs automatically on `npm install`) |
+| Command             | What it does                                                          |
+| ------------------- | --------------------------------------------------------------------- |
+| `npm run dev -- …`  | Run the CLI straight from `src/` (Node type stripping)                |
+| `npm test`          | Run the test suite with `node:test`                                   |
+| `npm run typecheck` | `tsc --noEmit`                                                        |
+| `npm run lint`      | Biome lint and format check                                           |
+| `npm run lint:fix`  | Apply Biome fixes and formatting                                      |
+| `npm run check`     | All of the above. CI runs the same thing                              |
+| `npm run build`     | Emit `dist/` (runs automatically before `npm pack` and `npm publish`) |
 
 ## How the code runs
 
