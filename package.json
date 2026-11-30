@@ -39,7 +39,19 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=22.18"
+    "node": ">=26"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=26",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11",
+      "onFail": "warn"
+    }
   },
   "scripts": {
     "dev": "node src/cli.ts",
@@ -53,7 +65,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   }
 }

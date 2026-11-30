@@ -14,7 +14,9 @@ request merged.
 
 ## Setup
 
-You need Node.js **22.18 or newer** (`.nvmrc` pins the major version) and npm.
+You need Node.js **26 or newer** (the current LTS) and npm 11. `.nvmrc` pins the major version,
+so `nvm use`, `fnm`, `mise` and Volta pick it up automatically. `npm install` refuses to run on an
+older Node (`devEngines` in `package.json`).
 
 ```sh
 git clone https://github.com/<you>/seedmask.git
@@ -55,6 +57,26 @@ The source is TypeScript that Node.js runs directly through
 - **Published packages ship JavaScript.** Node refuses to type-strip files inside
   `node_modules`, so `npm run build` compiles `src/` into `dist/` before publishing. Locally you
   never need to build.
+
+## Use the platform
+
+We target only the current Node.js LTS, so prefer built-ins over dependencies and over
+hand-written helpers. `tsc` targets `esnext` and emits it unchanged.
+
+| Need                   | Use                                                                   |
+| ---------------------- | --------------------------------------------------------------------- |
+| CLI flags              | `parseArgs` from `node:util`                                          |
+| Terminal colors        | `styleText` from `node:util` (respects `NO_COLOR` and non-TTY)        |
+| SQLite                 | `node:sqlite` (`DatabaseSync`)                                        |
+| Closing connections    | `using` / `await using` with `Symbol.dispose`, `DisposableStack`      |
+| Dates and durations    | `Temporal` (never `Temporal.Now` in data generation)                  |
+| Set algebra            | `Set.prototype.union`, `intersection`, `difference`…                  |
+| Lazy pipelines         | Iterator helpers: `.map()`, `.filter()`, `.take()`, `Iterator.concat` |
+| Caches and grouping    | `Map.prototype.getOrInsert`, `Map.groupBy`, `Object.groupBy`          |
+| Escaping in regexes    | `RegExp.escape`                                                       |
+| Checking caught errors | `Error.isError`                                                       |
+| Reading JSON           | `import x from './x.json' with { type: 'json' }`                      |
+| Tests                  | `node:test`, `node:assert/strict`                                     |
 
 ## Project principles
 

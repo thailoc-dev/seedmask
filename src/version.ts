@@ -1,7 +1,4 @@
-import { readFileSync } from 'node:fs'
-
 // package.json sits one level above both src/ (dev) and dist/ (published).
-const pkgUrl = new URL('../package.json', import.meta.url)
+import pkg from '../package.json' with { type: 'json' }
 
-export const version: string = (JSON.parse(readFileSync(pkgUrl, 'utf8')) as { version: string })
-  .version
+export const version: string = pkg.version

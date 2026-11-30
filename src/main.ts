@@ -1,3 +1,4 @@
+import { parseArgs, styleText } from 'node:util'
 import { ExitCode, SeedmaskError } from './errors.ts'
 import { version } from './version.ts'
 
@@ -28,17 +29,23 @@ Options:
 Docs: https://github.com/thailoc-dev/seedmask#readme
 `
 
+const globalOptions = {
+  help: { type: 'boolean', short: 'h' },
+  version: { type: 'boolean', short: 'v' },
+} as const
+
 /** Runs the CLI and returns the process exit code. Never calls process.exit. */
 export async function run(argv: readonly string[], io: Io = defaultIo): Promise<ExitCode> {
   try {
-    const [command] = argv
+    const { values, positionals } = parseCli(argv)
+    const [command] = positionals
 
-    if (command === undefined || command === 'help' || command === '-h' || command === '--help') {
-      io.stdout(helpText)
+    if (values.version || command === 'version') {
+      io.stdout(`${version}\n`)
       return ExitCode.Ok
     }
-    if (command === 'version' || command === '-v' || command === '--version') {
-      io.stdout(`${version}\n`)
+    if (values.help || command === undefined || command === 'help') {
+      io.stdout(helpText)
       return ExitCode.Ok
     }
 
@@ -48,13 +55,29 @@ export async function run(argv: readonly string[], io: Io = defaultIo): Promise<
     )
   } catch (error) {
     if (error instanceof SeedmaskError) {
-      io.stderr(`error: ${error.message}\n`)
+      io.stderr(`${styleText('red', 'error:', { stream: process.stderr })} ${error.message}\n`)
       return error.exitCode
     }
-    const detail = error instanceof Error ? (error.stack ?? error.message) : String(error)
+    const detail = Error.isError(error) ? (error.stack ?? error.message) : String(error)
     io.stderr(
       `Unexpected error. This is a bug, please report it:\nhttps://github.com/thailoc-dev/seedmask/issues/new?template=bug_report.yml\n\n${detail}\n`,
     )
     return ExitCode.Failure
+  }
+}
+
+function parseCli(argv: readonly string[]) {
+  try {
+    return parseArgs({ args: [...argv], options: globalOptions, allowPositionals: true })
+  } catch (error) {
+    // node:util parseArgs throws a TypeError with an ERR_PARSE_ARGS_* code on bad input.
+    // Its messages are long; keep only the offending option.
+    const raw = Error.isError(error) ? error.message : String(error)
+    const option = /'([^']+)'/.exec(raw)?.[1]
+    const message =
+      option !== undefined && raw.startsWith('Unknown option')
+        ? `Unknown option "${option}"`
+        : raw.replace(/\.$/, '')
+    throw new SeedmaskError(`${message}. Run "seedmask --help" for usage.`, ExitCode.Usage)
   }
 }

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/thailoc-dev/seedmask/actions/workflows/ci.yml/badge.svg)](https://github.com/thailoc-dev/seedmask/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-![Node.js >= 22.18](https://img.shields.io/badge/node-%3E%3D22.18-brightgreen)
+![Node.js >= 26](https://img.shields.io/badge/node-%3E%3D26-brightgreen)
 
 **Seed realistic, foreign-key-consistent test data and mask PII across databases. Offline,
 deterministic, one CLI.**
@@ -57,7 +57,7 @@ Issues labeled `good first issue` are a good place to start.
 
 ## Requirements
 
-Node.js **22.18 or newer**. SQLite support uses the built-in `node:sqlite` module and needs no
+Node.js **26 or newer** (the current LTS). SQLite support uses the built-in `node:sqlite` module and needs no
 extra install. Other databases use optional drivers that you install only when you need them
 (for example `npm install pg` for Postgres).
 

@@ -10,6 +10,6 @@ While the version is `0.x`, minor releases may contain breaking changes.
 
 ### Added
 
-- Project boilerplate: TypeScript on Node.js >= 22.18 (type stripping), Biome, `node:test`,
-  GitHub Actions CI, contribution guidelines, issue and pull request templates.
+- Project boilerplate: TypeScript 7 on Node.js >= 26 LTS (native type stripping), Biome,
+  `node:test`, GitHub Actions CI, contribution guidelines, issue and pull request templates.
 - `seedmask --help` and `seedmask --version`.
