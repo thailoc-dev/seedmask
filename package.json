@@ -1,0 +1,59 @@
+{
+  "name": "seedmask",
+  "version": "0.0.0",
+  "description": "Seed realistic, foreign-key-consistent test data and mask PII across databases. Offline, deterministic, one CLI.",
+  "keywords": [
+    "seed",
+    "seeding",
+    "fake-data",
+    "test-data",
+    "data-masking",
+    "pii",
+    "anonymization",
+    "subsetting",
+    "database",
+    "sqlite",
+    "postgres",
+    "cli",
+    "mcp"
+  ],
+  "homepage": "https://github.com/thailoc-dev/seedmask#readme",
+  "bugs": {
+    "url": "https://github.com/thailoc-dev/seedmask/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thailoc-dev/seedmask.git"
+  },
+  "license": "MIT",
+  "author": "Loc Nguyen",
+  "type": "module",
+  "bin": {
+    "seedmask": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node src/cli.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}
